@@ -17,6 +17,7 @@ resource "aws_instance" "practice_ec2" {
   instance_type = "t3.micro"
   key_name = var.aws_keypair
   subnet_id     = aws_subnet.my-subnet.id
+  count = var.instance_count
 
   tags = {
     Name = "PracticeEC2"
@@ -33,4 +34,8 @@ variable "aws_region" {
 
 variable "aws_keypair" {
   default = "my-kp-s3c"
+}
+
+variable "instance_count" {
+  default = "2"
 }
